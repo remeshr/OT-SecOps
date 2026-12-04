@@ -1,7 +1,7 @@
 # OT Security Operations — Full Project Memory
 
 > Hand-over document for any engineer or AI session continuing this project. `CLAUDE.md` (repo root) is the short briefing that loads automatically; this file is the long form.
-> Last updated: **2026-12-04**. Project folder: `C:WebsiteOT-Security`. Source code: **https://github.com/remeshr/OT-SecOps** (public, branch `main`). Not in git: `Ref/` (licensed Metronic source), `server/data*/` (databases), `collector/dist/` (build outputs).
+> Last updated: **2026-12-04**. Project folder: `C:\Website\OT-Security`. Source code: **https://github.com/remeshr/OT-SecOps** (public, branch `main`). Not in git: `Ref/` (licensed Metronic source), `server/data*/` (databases), `collector/dist/` (build outputs).
 
 ---
 
