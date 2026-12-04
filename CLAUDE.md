@@ -3,6 +3,7 @@
 > This file is loaded automatically by Claude Code. It is the authoritative briefing for any new session/account.
 > Deep detail (history, decisions, every module, API inventory, open items): **`docs/PROJECT_MEMORY.md`**.
 > Engineering conventions & security model: **`docs/ARCHITECTURE.md`**. Security review: **`docs/SECURITY-ASSESSMENT.md`**.
+> Source code: **https://github.com/remeshr/OT-SecOps** (public, `main`). `Ref/`, `server/data*/` and `collector/dist/` are git-ignored — never commit them; the repo is public, so never commit secrets.
 
 ## 1. What this is
 **OT Security Operations (OT SecOps)** (renamed 2026-12-04; previously "OT Security Console", originally "OT Sentinel" — the npm package is still named `ot-sentinel`, the anti-CSRF header value is still `ot-sentinel`; keep those) is an enterprise, multi-tenant **operational-technology (OT/ICS) security management platform**: asset inventory & discovery, network visibility, vulnerabilities, patches, configuration, threat monitoring, incidents, OT access, risk, backup & recovery, compliance & audit, tasks & approvals, reports, integrations, administration, an agentic AI assistant, and a **Windows collector client** that auto-discovers devices on a VLAN and streams them to the console in real time.

@@ -1,7 +1,7 @@
 # OT Security Operations — Full Project Memory
 
 > Hand-over document for any engineer or AI session continuing this project. `CLAUDE.md` (repo root) is the short briefing that loads automatically; this file is the long form.
-> Last updated: **2026-10-21**. Project folder: `C:\Website\OT-Security`. This folder is **not a git repository** yet (run `git init` before you start making changes, so they are tracked).
+> Last updated: **2026-12-04**. Project folder: `C:WebsiteOT-Security`. Source code: **https://github.com/remeshr/OT-SecOps** (public, branch `main`). Not in git: `Ref/` (licensed Metronic source), `server/data*/` (databases), `collector/dist/` (build outputs).
 
 ---
 
@@ -586,7 +586,7 @@ Full report: `docs/SECURITY-ASSESSMENT.md`.
 - [ ] Rename `resource-table/export-dialog.tsx` to `export-panel.tsx` (it is no longer a dialog).
 - [ ] Force password change for the default super admin in production mode (optional, owner decision).
 - [ ] Web unit/e2e tests: none yet. Server has 142 vitest tests. Consider Playwright for the main flows.
-- [ ] `git init` plus the first commit. The project currently has no version control.
+- [x] Git repository created and pushed to https://github.com/remeshr/OT-SecOps (public) on 2026-12-04.
 - [ ] Code-sign the collector; consider auto-update and a Linux collector.
 - [ ] The 9 real devices from the owner's LAN live in the *demo* org (Meridian/Northfield). Deleting `server/data-ui` resets them.
 - [ ] Production hardening items from §14.
