@@ -1,0 +1,24 @@
+/* Tailwind Core */
+@import 'tailwindcss';
+
+/* ReUI Configs (Metronic) */
+@import './config.reui.css';
+
+/* OT Security Operations tokens (override ReUI palette) */
+@import './ots-theme.css';
+
+/** Global Styles **/
+@layer base {
+  * {
+    @apply border-border;
+  }
+}
+
+/* Metronic Components */
+@import './components/apexcharts.css';
+@import './components/scrollable.css';
+@import './components/image-input.css';
+
+/** Dark/Light Theme Variant **/
+@custom-variant dark (&:is(.dark *));
+@custom-variant light (&:not(.dark *));

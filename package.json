@@ -1,0 +1,23 @@
+{
+  "name": "ot-sentinel",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace server & npm run dev --workspace web",
+    "dev:server": "npm run dev --workspace server",
+    "dev:web": "npm run dev --workspace web",
+    "build": "npm run build --workspace server && npm run build --workspace web",
+    "test": "npm run test --workspace server",
+    "db:migrate": "npm run migrate --workspace server",
+    "db:seed": "npm run seed --workspace server",
+    "db:reset": "npm run reset --workspace server",
+    "build:collector": "powershell -ExecutionPolicy Bypass -File collector/build.ps1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

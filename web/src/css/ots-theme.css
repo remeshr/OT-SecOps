@@ -1,0 +1,280 @@
+/* ============================================================================
+   OT Security Operations design tokens — layered on top of the Metronic ReUI token set.
+   Deep navy + slate + white, sophisticated blue primary with a teal accent.
+   Red / amber / green are reserved for meaningful status & severity.
+   ============================================================================ */
+
+:root {
+  --brand: #1e4e8c;              /* overridable at runtime from organisation branding */
+  --brand-accent: #0f766e;
+
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e293b;
+  --muted: #f3f5f8;
+  --muted-foreground: #5b6b80;   /* 4.9:1 on white */
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --mono: #0b1730;
+  --mono-foreground: #ffffff;
+  --border: #e5e9f0;
+  --input: #d9dfe8;
+  --ring: #3b6fb6;
+  --radius: 0.55rem;
+
+  --chart-1: #1e4e8c;
+  --chart-2: #0f766e;
+  --chart-3: #6d5bd0;
+  --chart-4: #b7791f;
+  --chart-5: #64748b;
+  --chart-6: #0e7490;
+  --chart-grid: #e8edf3;
+
+  /* semantic status (text on soft background meets 4.5:1) */
+  --success: #1f7a4d;
+  --success-soft: #e7f5ee;
+  --warning: #9a5b00;
+  --warning-soft: #fdf3e1;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --info: #1e5aa8;
+  --info-soft: #e8f0fb;
+  --neutral: #475569;
+  --neutral-soft: #eef2f6;
+
+  /* severity scale */
+  --sev-critical: #b42318;
+  --sev-high: #c2410c;
+  --sev-medium: #a16207;
+  --sev-low: #1f7a4d;
+  --sev-info: #475569;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
+  --shadow-pop: 0 10px 30px -12px rgba(15, 23, 42, 0.25);
+  --nav-surface: #0b1730;
+}
+
+.dark {
+  --background: #0f1729;
+  --foreground: #e6ebf3;
+  --card: #111b2f;
+  --card-foreground: #e6ebf3;
+  --popover: #131e34;
+  --popover-foreground: #e6ebf3;
+  --primary: color-mix(in oklab, var(--brand) 55%, #8fb4ff);
+  --primary-foreground: #06101f;
+  --secondary: #1a2540;
+  --secondary-foreground: #dbe3ef;
+  --muted: #0a1222;
+  --muted-foreground: #95a3b8;
+  --accent: #19243d;
+  --accent-foreground: #e6ebf3;
+  --destructive: #f2665c;
+  --destructive-foreground: #1a0503;
+  --mono: #e6ebf3;
+  --mono-foreground: #0b1220;
+  --border: #1f2b44;
+  --input: #2a3854;
+  --ring: #6f9ce6;
+
+  --chart-1: #6f9ce6;
+  --chart-2: #2bb5a6;
+  --chart-3: #9a8cf0;
+  --chart-4: #e0a84a;
+  --chart-5: #8a9ab0;
+  --chart-6: #38bdf8;
+  --chart-grid: #1f2b44;
+
+  --success: #4cc38a;
+  --success-soft: #0f2a1f;
+  --warning: #f0b445;
+  --warning-soft: #2c2210;
+  --danger: #f2665c;
+  --danger-soft: #331412;
+  --info: #7fb0ff;
+  --info-soft: #13233f;
+  --neutral: #a3b1c6;
+  --neutral-soft: #1a2540;
+
+  --sev-critical: #f2665c;
+  --sev-high: #f59152;
+  --sev-medium: #e9b949;
+  --sev-low: #4cc38a;
+  --sev-info: #a3b1c6;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 14px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+@theme inline {
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-neutral: var(--neutral);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-sev-critical: var(--sev-critical);
+  --color-sev-high: var(--sev-high);
+  --color-sev-medium: var(--sev-medium);
+  --color-sev-low: var(--sev-low);
+  --color-sev-info: var(--sev-info);
+  --color-brand: var(--brand);
+  --color-brand-accent: var(--brand-accent);
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html { font-family: var(--font-sans); }
+  body { background-color: var(--muted); }
+  .dark body { background-color: var(--muted); }
+  ::selection { background: color-mix(in oklab, var(--primary) 22%, transparent); }
+  /* Visible, consistent focus for keyboard users (WCAG 2.4.7 / 2.4.11) */
+  :where(a, button, [role='button'], [role='tab'], [role='menuitem'], input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute; left: 1rem; top: -3rem; z-index: 100; padding: 0.5rem 0.9rem; border-radius: 8px;
+  background: var(--primary); color: var(--primary-foreground); font-size: 0.8125rem; transition: top 0.15s;
+}
+.skip-link:focus { top: 0.75rem; }
+
+/* Density: comfortable (default) and compact tables */
+[data-density='compact'] [data-slot='data-grid'] td,
+[data-density='compact'] [data-slot='data-grid'] th { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; height: auto; }
+[data-density='compact'] [data-slot='data-grid'] td { font-size: 0.78rem; }
+
+/* ---------------- Motion ---------------- */
+@keyframes ots-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ots-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ots-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes ots-pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--danger) 45%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
+
+.ots-reveal { animation: ots-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 55ms); }
+.ots-fade { animation: ots-fade 260ms ease-out both; }
+.ots-page { animation: ots-fade 200ms ease-out both; }
+.ots-live-dot { animation: ots-pulse-ring 1.8s ease-out infinite; }
+.ots-skeleton {
+  background: linear-gradient(90deg, var(--accent) 0px, color-mix(in oklab, var(--accent) 50%, var(--background)) 120px, var(--accent) 240px);
+  background-size: 800px 100%; animation: ots-shimmer 1.4s linear infinite; border-radius: 6px;
+}
+/* scroll reveal (applied by useInView) */
+.ots-inview { opacity: 0; transform: translateY(8px); transition: opacity 420ms ease, transform 420ms ease; }
+.ots-inview[data-visible='true'] { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .ots-inview { opacity: 1; transform: none; }
+}
+[data-reduced-motion='true'] *, [data-reduced-motion='true'] *::before, [data-reduced-motion='true'] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important;
+}
+[data-reduced-motion='true'] .ots-inview { opacity: 1; transform: none; }
+
+/* ApexCharts theming */
+.apexcharts-tooltip { border: 1px solid var(--border) !important; background: var(--popover) !important; color: var(--popover-foreground) !important; box-shadow: var(--shadow-pop) !important; }
+.apexcharts-tooltip-title { background: var(--accent) !important; border-bottom: 1px solid var(--border) !important; }
+.apexcharts-text, .apexcharts-legend-text { fill: var(--muted-foreground) !important; color: var(--muted-foreground) !important; }
+.apexcharts-gridline { stroke: var(--chart-grid); }
+.apexcharts-xaxistooltip { background: var(--popover) !important; border-color: var(--border) !important; color: var(--popover-foreground) !important; }
+
+/* Print: reports & detail pages print with a neutral theme */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+}
+
+/* ---------------- Responsive foundation ---------------- */
+/* Never let the page scroll sideways; wide content (tables, code, charts) scrolls inside its own container. */
+html, body { overflow-x: clip; max-width: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
+
+/* Notch / rounded-corner safe areas (viewport-fit=cover) for landscape phones. */
+.ots-safe-x { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.ots-safe-b { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Momentum scrolling for any horizontal scroller. */
+.kt-scrollable-x-auto, .ots-hscroll, [data-slot='scroll-area-viewport'] { -webkit-overflow-scrolling: touch; }
+
+/* Horizontal scroller with hidden scrollbar and fade masks on the edges that have more content
+   (data-fade is maintained by useHScrollFade / <HScroll>). */
+.ots-hscroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: 1.5rem; }
+.ots-hscroll::-webkit-scrollbar { display: none; }
+.ots-hscroll[data-fade='start'] { -webkit-mask-image: linear-gradient(to right, transparent, #000 1.75rem); mask-image: linear-gradient(to right, transparent, #000 1.75rem); }
+.ots-hscroll[data-fade='end'] { -webkit-mask-image: linear-gradient(to left, transparent, #000 1.75rem); mask-image: linear-gradient(to left, transparent, #000 1.75rem); }
+.ots-hscroll[data-fade='start end'] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 1.75rem, #000 calc(100% - 1.75rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 1.75rem, #000 calc(100% - 1.75rem), transparent);
+}
+/* Static variant (no JS): always fades the trailing edge — for short strips of chips/buttons. */
+.ots-hscroll-static { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ots-hscroll-static::-webkit-scrollbar { display: none; }
+.ots-no-scrollbar { scrollbar-width: none; }
+.ots-no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Tab strips scroll horizontally instead of widening the page (below xl; on wide screens they fit). */
+@layer base {
+@media (max-width: 1279.98px) {
+  [data-slot='tabs-list'] { max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  [data-slot='tabs-list']::-webkit-scrollbar { display: none; }
+  [data-slot='tabs-list'] > [role='tab'] { flex-shrink: 0; }
+}
+}
+
+/* Floating layers (menus, popovers) never exceed the viewport width on phones. */
+@layer base {
+  [data-radix-popper-content-wrapper] > [data-slot='dropdown-menu-content'],
+  [data-radix-popper-content-wrapper] > [data-slot='popover-content'],
+  [data-radix-popper-content-wrapper] > [data-slot='hover-card-content'] { max-width: calc(100vw - 1rem); }
+  pre { max-width: 100%; overflow-x: auto; }
+}
+
+/* Touch devices: comfortable hit areas for icon buttons (WCAG 2.5.8 / Apple HIG ≥ 40–44px). */
+@media (pointer: coarse) {
+  /* data-mode is set by <Button mode="icon"> (kept even when a Radix trigger replaces data-slot via asChild). */
+  [data-mode='icon'] { min-width: 2.5rem; min-height: 2.5rem; }
+}
+@layer base {
+  @media (pointer: coarse) {
+    /* Larger invisible hit area around checkboxes without changing their visual size. */
+    [data-slot='checkbox'] { position: relative; }
+    [data-slot='checkbox']::after { content: ''; position: absolute; inset: -0.5rem; }
+    [data-slot='tabs-list'] > [role='tab'] { min-height: 2.5rem; }
+    [role='menuitem'], [role='menuitemradio'], [role='menuitemcheckbox'], [role='option'] { min-height: 2.5rem; }
+  }
+}
+
+/* iOS Safari zooms into inputs whose font-size is below 16px; keep them at 16px on touch iOS/iPadOS. */
+@supports (-webkit-touch-callout: none) {
+  @media (pointer: coarse) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']), select, textarea, [contenteditable='true'] { font-size: max(16px, 1em); }
+  }
+}
+
+/* Phones: slightly tighter default card padding (only when a card part still uses its default p-5/px-5,
+   i.e. the page didn't set its own horizontal padding). */
+@media (max-width: 639.98px) {
+  [data-slot='card-content'].p-5:not([class*='px-']):not([class*='ps-']):not([class*='pe-']):not([class*='pl-']):not([class*='pr-']),
+  [data-slot='card-header'].px-5:not([class*='ps-']):not([class*='pe-']):not([class*='pl-']):not([class*='pr-']),
+  [data-slot='card-footer'].px-5:not([class*='ps-']):not([class*='pe-']):not([class*='pl-']):not([class*='pr-']) { padding-inline: 1rem; }
+}

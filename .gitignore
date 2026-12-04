@@ -1,0 +1,14 @@
+node_modules/
+dist/
+server/data*/
+server/.env
+web/.env
+*.log
+.DS_Store
+collector/dist/
+
+# Licensed Metronic theme source (reference only, not redistributable)
+Ref/
+# Local-only
+.claude/settings.local.json
+docs/screenshots/
